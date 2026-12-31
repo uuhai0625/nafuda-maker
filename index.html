@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-4F7BX4WBVJ';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('panel') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="名札を無料で作成して印刷。Excelの名簿を貼り付けるだけで、ふりがな・組や所属つきの名札が人数分できます。学校・保育園・会議・スタッフ用、名刺サイズなど5種。登録不要で、スマホでも使えます。">
+<link rel="canonical" href="https://uuhai0625.github.io/nafuda-maker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="名札メーカー|名札を無料で作成・印刷(テンプレート5種・ふりがな・学校・保育園・会議・スタッフ用)">
+<meta property="og:description" content="名札を無料で作成して印刷。Excelの名簿を貼り付けるだけで、ふりがな・組や所属つきの名札が人数分できます。学校・保育園・会議・スタッフ用、名刺サイズなど5種。登録不要で、スマホでも使えます。">
+<meta property="og:url" content="https://uuhai0625.github.io/nafuda-maker/">
+<meta property="og:image" content="https://uuhai0625.github.io/nafuda-maker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>名札メーカー|名札を無料で作成・印刷(テンプレート5種・ふりがな・学校・保育園・会議・スタッフ用)</title>
+<style>
+  :root {
+    --bg: #f6f4f1;
+    --panel: #ffffff;
+    --border: #e2ddd5;
+    --field-border: #55504a;
+    --text: #26231f;
+    --muted: #5a554e;
+    --accent: #3d5a80;
+    --accent-dark: #2b3f5c;
+    --ng: #b3261e;
+    --locked: #d9d2c6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: var(--accent-dark); color: #fff; padding: 24px 20px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 50px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "names pv" "shape pv" "look pv"; column-gap: 18px; align-items: start; }
+  .layout > * { min-width: 0; }
+  #names-card { grid-area: names; } #shape-card { grid-area: shape; } #look-card { grid-area: look; }
+  #pv-card { grid-area: pv; position: sticky; top: 12px; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fine { color: var(--muted); font-size: .86rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #e3eaf3; color: #2b3f5c; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field, div.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .9rem; font-weight: bold; display: block; }
+  .hint { font-size: .875rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  select, input[type=text], textarea { margin-top: 5px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); width: 100%; padding: 8px 10px; }
+  textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .chk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .92rem; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; min-width: 44px; padding: 9px 16px; border-radius: 8px; font-size: .9rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn.small { padding: 6px 12px; font-size: .85rem; }
+  .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #c2410c; outline-offset: 2px; }
+  .btn-row .btn { flex: 1; }
+  .status { font-size: .88rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err { color: var(--ng); font-weight: bold; }
+  .pv { border: 1px solid var(--border); border-radius: 8px; background: #e6e1d8; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pv canvas { width: 100%; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; }
+  .guide { font-size: .9rem; }
+  .guide h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .guide ul, .guide ol { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #fbfaf8; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 620px; margin: 10px auto; font-size: .88rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; font-size: .84rem; color: var(--muted); }
+  footer p { margin: 10px 0; }
+  footer a { color: var(--muted); }
+  table.sizes { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .86rem; }
+  table.sizes th, table.sizes td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  #printArea { display: none; }
+  .jump { display: none; margin-top: 6px; font-size: .95rem; padding: 10px 0; }
+  @media (min-width: 861px) {
+    .pv canvas { max-height: calc(100vh - 120px); width: auto; max-width: 100%; }
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "names" "shape" "look" "pv"; }
+    #pv-card { position: static; }
+    .jump { display: inline-block; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    section.card { padding: 16px 12px; }
+  }
+  @media print {
+    body.printing > * { display: none !important; }
+    body.printing > #printArea { display: block !important; }
+    #printArea img { display: block; break-after: page; }
+    #printArea img:last-child { break-after: auto; }
+  }
+</style>
+<style id="pageStyle">@page { size: A4 portrait; margin: 0; }</style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1088px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"名札メーカー(作成・印刷)","url":"https://uuhai0625.github.io/nafuda-maker/","description":"名札を無料で作成して印刷。Excelの名簿を貼り付けるだけで、ふりがな・組や所属つきの名札が人数分できます。学校・保育園・会議・スタッフ用、名刺サイズなど5種。登録不要で、スマホでも使えます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>名札メーカー(作成・印刷)</h1>
+  <p>名簿を貼り付けるだけで、人数分の名札を作ってA4に印刷できます。学校・保育園・幼稚園、会議・研修、イベントのスタッフ用に。ふりがな、組や所属、色とマークを選べて、手書き用の空欄の名札も作れます。登録不要・スマホでも使えます</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥300・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+
+  <section class="card" id="names-card">
+    <h2>① 名前</h2>
+    <label class="field"><span class="lbl">名簿(1行に1人)</span><textarea id="inNames" spellcheck="false" placeholder="例(名前だけでも作れます):&#10;山田 花子、やまだ はなこ、1年2組&#10;佐藤 健、さとう けん、1年2組" aria-describedby="namesHint"></textarea><span class="hint" id="namesHint"></span></label>
+    <div class="btn-row" style="margin:0 0 12px"><button type="button" class="btn small" id="clearBtn">名簿と文字を全部消す</button></div>
+    <label class="field"><span class="lbl">大きく出す文字</span><select id="inMain"><option value="name" selected>名前(ふりがなは上に小さく)</option><option value="kana">ふりがな(名前は下に小さく・園や低学年向け)</option></select></label>
+    <div class="row2">
+      <label class="field"><span class="lbl">上の文字(全員)</span><input type="text" id="inTop" maxlength="40" placeholder="例: STAFF、ひまわり組"><span class="hint">名簿の3列目に組や所属があるときは、その前に並べます</span></label>
+      <label class="field"><span class="lbl">下の文字(全員)</span><input type="text" id="inBottom" maxlength="40" placeholder="例: 〇〇小学校、2027年度 研修会"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="inBlank"> あまった場所に、手書き用の名札を入れる(名簿が空なら1枚全部)</label>
+    <a class="jump" href="#pv-card">見本へ ↓</a>
+  </section>
+
+  <section class="card" id="shape-card">
+    <h2>② 大きさ</h2>
+    <label class="field"><span class="lbl">名札の大きさ</span>
+      <select id="inSize">
+        <option value="meishi" selected>名刺サイズ 91×55mm(名刺用のケース)</option>
+        <option value="card">カードサイズ 86×54mm(IDカード用のケース)</option>
+        <option value="mid">中 97×69mm(「特大」の名札ケース)</option>
+        <option value="event">イベント 102×92mm(イベント用の名札ケース)</option>
+        <option value="big">大 128×91mm(B7のカードケース)</option>
+        <option value="slim">横長 90×30mm(ロッカー・くつ箱)</option>
+        
+      </select>
+    </label>
+    
+    <label class="field" id="orientField"><span class="lbl">向き</span><select id="inOrient"><option value="yoko" selected>よこ長</option><option value="tate">たて長</option></select></label>
+    <p class="fine" id="shapeNote"></p>
+    <a class="jump" href="#pv-card">見本へ ↓</a>
+  </section>
+
+  <section class="card" id="look-card">
+    <h2>③ 見た目</h2>
+    <div class="row2">
+      <label class="field"><span class="lbl">デザイン</span><select id="inDesign"><option value="band" selected>上に色の帯</option><option value="side">左に色の帯</option><option value="frame">色の枠</option><option value="dots">水玉のふち</option><option value="simple">シンプル(白)</option></select></label>
+      <label class="field"><span class="lbl">色</span><select id="inColor"></select></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span class="lbl">マーク</span><select id="inMark"><option value="none" selected>なし</option><option value="sakura">さくら</option><option value="tulip">チューリップ</option><option value="star">星</option><option value="heart">ハート</option><option value="clover">クローバー</option></select></label>
+      <label class="field"><span class="lbl">文字の形</span><select id="inFont"><option value="gothic" selected>ゴシック</option><option value="maru">丸ゴシック</option><option value="kyokasho">教科書体</option><option value="mincho">明朝</option></select><span class="hint">端末に入っている文字で出します</span></label>
+    </div>
+    
+    <label class="chk"><input type="checkbox" id="inGuides" checked> 切り線を入れる(切れ目の入った名刺用紙なら外す)</label>
+    <details class="fine"><summary>印刷の位置がずれるとき(名刺用紙・ラベル用紙)</summary>
+      <div class="row2" style="margin-top:8px">
+        <label class="field"><span class="lbl">右へ(mm)</span><input type="text" inputmode="text" id="inDx" maxlength="5" value="0"><span class="hint">左へは -1 のように入れます(5mmまで)</span></label>
+        <label class="field"><span class="lbl">下へ(mm)</span><input type="text" inputmode="text" id="inDy" maxlength="5" value="0"><span class="hint">上へは -1 のように入れます(5mmまで)</span></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="pv-card">
+    <h2>④ 見本・印刷</h2>
+    <p class="status" id="sumNote"></p>
+    <p class="status" id="warnNote" role="status"></p>
+    <label class="field" id="pageField"><span class="lbl">見本のページ</span><select id="inPage"></select></label>
+    <label class="field hidden" id="rangeField"><span class="lbl">印刷・保存するページ(多いときは分けて)</span><select id="inRange"></select></label>
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn primary" id="printBtn">印刷する</button>
+      <button type="button" class="btn" id="pngBtn">画像で保存</button>
+    </div>
+    <div class="status" id="outSt" role="status"></div>
+    <p class="fine" style="margin-top:0"><strong>印刷は倍率「100%」(実際のサイズ)で。</strong>「用紙に合わせる」はオフにします。先に普通の紙で1枚刷って、ケースに入るか確かめると安心です。</p>
+    <div class="pv" id="pv"></div>
+    <p class="fine" id="oneLbl">1枚目の拡大</p>
+    <div class="pv" id="pvOne"></div>
+    <a class="jump" href="#names-card">↑ 入力に戻る</a>
+  </section>
+
+</div>
+
+  <section class="card" id="pro-section">
+    <h2>人数が多い名札・組ごとの色分け <span class="badge">買い切り版 ¥300(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">1学年分や研修の参加者全員の名札を、一度に。</p>
+      <p>このページの機能は無料でそのまま使えます。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>300人まで一度に</strong>(無料版は20人まで)。Excelの名簿をまとめて貼り付けられます(印刷と保存は、用紙40枚ごとに分かれます)</li>
+        <li><strong>組・所属ごとに色を自動で変える</strong>: 名簿に出てきた順に、赤・青・黄…と分けます(12色)</li>
+        <li><strong>ロゴや園章の画像を入れる</strong>: 全員の名札の左下に入ります</li>
+        <li><strong>好きな大きさ</strong>: 手持ちのケースに合わせて、mmで決められます</li>
+        <li><strong>2枚以上の画像はZIPでまとめて保存・ツール名が入りません</strong>(無料版は1枚ずつ保存、用紙の余白に小さくツール名が入ります。名札の中には入りません)</li>
+        <li><strong>パソコンで使うHTMLファイルです</strong>(スマホでの動作は保証していません)。ダウンロードしたファイルなので、ネットにつながっていなくても開けます</li>
+      </ul>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥300(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9587141" id="buyLink" target="_blank" rel="noopener">パソコン用の買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+  <section class="card guide" id="guide">
+    <h2>名札の作り方</h2>
+    <ol>
+      <li>名簿を貼り付けます。Excelの表をそのまま貼り付けられます。見出し(氏名・ふりがな・組など)があれば、見出しに合わせて読みます。見出しがないときは、1列目=名前、2列目=ふりがな、3列目=組や所属です。「、」や「|」で区切っても入れられます。名前だけでも作れます。</li>
+      <li>持っているケースに合わせて、大きさを選びます。カード用のケースに、名刺サイズの紙は入りません。園や学校で決まった大きさがあるときは、先に確かめてください。</li>
+      <li>厚めの紙に倍率100%で印刷して、線に沿って切ります。名刺サイズのよこ長は、A4に10枚(上下の余白11mm・左右の余白14mm)で並びます。同じ並びの、切れ目の入った名刺用紙(例: エーワン 51002)にも合わせられます。用紙によって余白が違うことがあるので、先に普通の紙で刷って重ねてみてください。</li>
+    </ol>
+    <h3>名札のサイズとA4に入る枚数</h3>
+    <div style="overflow-x:auto"><table class="sizes"><thead><tr><th scope="col">大きさ</th><th scope="col">よこ長</th><th scope="col">たて長</th><th scope="col">向いている使い方</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+    <h3>使う場面ごとの選び方</h3>
+    <ul>
+      <li><strong>保育園・幼稚園・小学校</strong>: 「大きく出す文字」をふりがなにして、丸ゴシックか教科書体に。上の文字に組の名前を入れます。</li>
+      <li><strong>会議・研修</strong>: 3列目に会社名や部署名を入れます。デザインは「シンプル」か「左に色の帯」が落ち着いて見えます。</li>
+      <li><strong>イベントのスタッフ</strong>: 上の文字に「STAFF」「受付」など。離れて読めるように、中か大がおすすめです。</li>
+      <li><strong>ロッカー・くつ箱</strong>: 「横長」を選びます。ラベル用紙(切れ目のないシール)に印刷して切れば、そのまま貼れます。</li>
+    </ul>
+    <h3>よくある質問</h3>
+    <ul>
+      <li><strong>コンビニで印刷できる?</strong> 「画像で保存」で、A4の画像を作れます。ただし画像は、用紙に合わせて大きさが変わることがあります。大きさを合わせたいときは、印刷画面でPDFに保存して、「原寸」を選べるコンビニで刷ってください。名刺用紙や厚紙の持ち込みは、できない所があります。先に1枚だけ刷って確かめると安心です。</li>
+      <li><strong>机に立てる名札は?</strong> 会議の机に立てる三角の名札や二つ折りは、<a href="https://uuhai0625.github.io/sekifuda-maker/" target="_blank" rel="noopener">席札メーカー(無料)</a>で作れます。</li>
+      <li><strong>名前が長いときは?</strong> 枠に収まるように、文字を細く・小さくします。たて長では、名字と名前のあいだに空白か「・」を入れると2行になります。</li>
+      <li><strong>子どもの名前が外で見えるのが気になる</strong> 名字だけにする、園や学校の中だけでつける、などの方法があります。園や学校の決まりがあるときは、それに合わせてください。</li>
+      <li><strong>入れた名前はどこかに送られる?</strong> 入力した文字はどこにも送られません。すべてこのブラウザの中で処理し、このブラウザにだけ自動で保存します。共用のパソコンでは、使い終わったら「名簿と文字を全部消す」を押して、保存した画像も消してください。</li>
+    </ul>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。入力した文字や数字は、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>このツールの結果や作成物は目安です。入稿・契約・販売などの前には、印刷所や公式の情報でご確認ください。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/nafuda-maker" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-10-13</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">入力した内容はどこにも送信されません(すべてこのブラウザの中で処理し、このブラウザにだけ自動で保存します)。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">他のツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連する無料ツール: <a href="https://uuhai0625.github.io/sekifuda-maker/" target="_blank" rel="noopener">席札メーカー</a> ・ <a href="https://uuhai0625.github.io/oshikatsu-nafuda/" target="_blank" rel="noopener">推し活名札メーカー</a> ・ <a href="https://uuhai0625.github.io/hanwake-maker/" target="_blank" rel="noopener">班分けメーカー</a> ・ <a href="https://uuhai0625.github.io/shoujo-maker/" target="_blank" rel="noopener">賞状メーカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+</footer>
+
+<div id="printArea"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function setSt(id, msg, err) { var e = $(id); if (!e) return; if (e.textContent !== msg) e.textContent = msg; e.classList.toggle("err", !!err); }
+
+  var CREDIT = true, MAXN = 20, BYGROUP = false;
+  
+  var STORE = EDITION === "full" ? "uuhai-nafuda-v1-full" : "uuhai-nafuda-v1";
+  var FONTS = {
+    gothic: '"Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Meiryo", sans-serif',
+    maru: '"Hiragino Maru Gothic ProN", "Zen Maru Gothic", "HG丸ｺﾞｼｯｸM-PRO", "HGMaruGothicMPRO", "BIZ UDPGothic", "Meiryo", sans-serif',
+    kyokasho: '"UD デジタル 教科書体 NP-B", "UD Digi Kyokasho NP-B", "UD デジタル 教科書体 NP-R", "UD Digi Kyokasho NP-R", "YuKyokasho", "Klee", "Klee One", "Yu Gothic", sans-serif',
+    mincho: '"Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "BIZ UDPMincho", "MS PMincho", serif'
+  };
+  // 組ごとの色分けは、この順に使う(となりの組と見分けやすい順)
+  var COLORS = [["red", "赤", "#cf3340"], ["blue", "青", "#1f63b5"], ["yellow", "黄", "#f4c430"], ["green", "緑", "#2c8044"], ["orange", "オレンジ", "#ee8a1d"], ["purple", "紫", "#6f4a9e"], ["pink", "ピンク", "#e8709c"], ["sky", "水色", "#62b6de"], ["lime", "黄緑", "#98c23c"], ["brown", "茶", "#7d5233"], ["navy", "紺", "#22385e"], ["gray", "グレー", "#6b7178"]];
+  var SIZES = { meishi: [91, 55, "名刺サイズ", "会議・研修・受付"], card: [86, 54, "カードサイズ", "IDカードのケース"], mid: [97, 69, "中", "「特大」の名札ケース"], event: [102, 92, "イベント", "イベント用の名札ケース"], big: [128, 91, "大", "B7のカードケース・離れて読む"], slim: [90, 30, "横長", "ロッカー・くつ箱・持ち物"] };
+  var logo = null;
+
+  // ===== 入力 =====
+  function clip(s, n) { return Array.from(String(s || "").replace(/[\u0000-\u001f]/g, " ").trim()).slice(0, n).join(""); }
+  function people() {
+    var rows = $("inNames").value.split(/\r?\n/).filter(function (l) { return l.trim(); }).map(function (l) {
+      // Excelの貼り付け(タブ) → 「|」 → 読点・カンマ の順に区切りを決める
+      return l.split(/\t/.test(l) ? /\t/ : /[|｜]/.test(l) ? /[|｜]/ : /[,，、]/).map(function (c) { return c.replace(/^\s*"?|"?\s*$/g, ""); });
+    });
+    var out = [], map = { name: [0], kana: [1], group: [2] };
+    out.skipped = 0; out.note = []; out.long = [];
+    if (!rows.length) return out;
+    // 1行目が見出しなら、見出しの言葉で列を決める
+    var h = { name: [], sei: [], mei: [], kana: [], group: [] };
+    rows[0].forEach(function (c, i) {
+      var t = c.replace(/[\s　]/g, "");
+      if (/ふりがな|フリガナ|よみ|読み|カナ|かな$|^(せい|めい|セイ|メイ)$/.test(t)) h.kana.push(i);
+      else if (/^(姓|名字|苗字)$/.test(t)) h.sei.push(i);
+      else if (/^名$/.test(t)) h.mei.push(i);
+      else if (/^(お|ご|御)?(氏名|名前|なまえ)([((].*)?$|(児童|園児|生徒|学生|参加者|社員|受講者|出席者|メンバー|保護者)(氏|の)?名(前)?$/.test(t)) h.name.push(i);
+      else if (/^(学年|年|年組|組|クラス|班|所属.*|部署.*|部門|部|会社.*|団体.*|学校.*|役割|担当|チーム.*|グループ.*)$/.test(t)) h.group.push(i);
+    });
+    var nameCols = h.name.length ? [h.name[0]] : h.sei.concat(h.mei);
+    if (nameCols.length && (h.name.length || h.sei.length)) {
+      map = { name: nameCols, kana: h.kana, group: h.group }; rows.shift();
+    } else {
+      var wide = rows.every(function (r) { return r.length > 1; });
+      if (wide && rows.every(function (r) { return /^[\s0-9０-９.．]*$/.test(r[0]); }) && rows.some(function (r) { return r[0].trim(); })) {
+        map = { name: [1], kana: [2], group: [3] }; out.note.push("1列目の番号は入れず、2列目を名前にしました");
+      }
+      if (rows.length > 1 && rows.filter(function (r) { return /[一-龠]/.test(r[map.kana[0]] || ""); }).length > rows.length / 2) out.note.push("ふりがなの列に漢字があります。列の順番が違うときは、1行目に見出し(氏名・ふりがな・組、または 姓・名)を付けて貼り付けると、見出しに合わせて並べます");
+    }
+    var pick = function (r, cols) { return cols.map(function (i) { return (r[i] || "").trim(); }).filter(Boolean).join(" "); };
+    rows.forEach(function (r) {
+      var raw = [pick(r, map.name), pick(r, map.kana), pick(r, map.group)], c = raw.map(function (t) { return clip(t, 40); });
+      if (!c[0] && !c[1]) { out.skipped++; return; }
+      if (raw.some(function (t) { return Array.from(t).length > 40; })) out.long.push(c[0] || c[1]);
+      out.push({ name: c[0] || c[1], kana: c[0] ? c[1] : "", group: c[2] });
+    });
+    return out;
+  }
+  var NUMNOTE = [];
+  function num(id, lo, hi, def) {
+    var el = $(id); if (!el) return def;
+    var v = parseFloat(el.value.replace(/[−ー－]/g, "-").replace(/[,，、]/g, ".").replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }));
+    var out = isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def;
+    if (el.value.trim() && out !== v) NUMNOTE.push(lo + "〜" + hi + "mmで入れてください(今は" + out + "mm)");
+    return out;
+  }
+  // A4の縦・横のうち、多く入る向きに並べる(余白は5mm以上)
+  function grid(w, h) {
+    var best = null;
+    [[210, 297], [297, 210]].forEach(function (P) {
+      var c = Math.floor((P[0] - 10) / w + 1e-6), r = Math.floor((P[1] - 10) / h + 1e-6), n = c * r;
+      if (n && (!best || n > best.per)) best = { P: P, cols: c, rows: r, per: n, ox: (P[0] - c * w) / 2, oy: (P[1] - r * h) / 2 };
+    });
+    return best;
+  }
+  function conf() {
+    NUMNOTE = [];
+    var all = people(), key = $("inSize").value, custom = key === "custom", S = Object.prototype.hasOwnProperty.call(SIZES, key) ? SIZES[key] : SIZES.meishi, w = S[0], h = S[1], label = S[2];
+    
+    if (!custom && $("inOrient").value === "tate") { var t = w; w = h; h = t; }
+    return {
+      all: all.length, real: all.slice(0, MAXN), cut: all.length > MAXN, skipped: all.skipped, note: all.note, long: all.long, dx: num("inDx", -5, 5, 0), dy: num("inDy", -5, 5, 0), blank: $("inBlank").checked,
+      top: clip($("inTop").value, 40), bottom: clip($("inBottom").value, 40), main: $("inMain").value === "kana" ? "kana" : "name",
+      size: key, w: w, h: h, label: label, custom: custom, design: $("inDesign").value, color: $("inColor").value, mark: $("inMark").value,
+      font: FONTS[$("inFont").value] || FONTS.gothic, guides: $("inGuides").checked, byGroup: BYGROUP
+    };
+  }
+
+  // ===== 色 =====
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function lum(c) { var a = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function css(c) { return "rgb(" + c.map(Math.round).join(",") + ")"; }
+  function mix(c, w) { return c.map(function (v) { return v * (1 - w) + 255 * w; }); }
+  function inkOf(c) { var o = c.slice(); while (ratio(o, [255, 255, 255]) < 4.6) o = o.map(function (v) { return v * 0.94; }); return o; }
+  function hexOf(key) { for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === key) return COLORS[i][2]; return COLORS[1][2]; }
+
+  // ===== 描画(単位はmm、kで画素に直す) =====
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function mark(ctx, kind, x, y, s, main, soft) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s / 2, s / 2); ctx.fillStyle = main;
+    var i;
+    if (kind === "star") {
+      ctx.beginPath(); for (i = 0; i < 10; i++) { var r = i % 2 ? 0.44 : 1, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(r * Math.cos(a), r * Math.sin(a)); } ctx.closePath(); ctx.fill();
+    } else if (kind === "heart") {
+      ctx.beginPath(); ctx.moveTo(0, 0.9); ctx.bezierCurveTo(-1.5, -0.1, -0.85, -1.15, 0, -0.42); ctx.bezierCurveTo(0.85, -1.15, 1.5, -0.1, 0, 0.9); ctx.fill();
+    } else if (kind === "sakura") {
+      for (i = 0; i < 5; i++) { ctx.save(); ctx.rotate(i * Math.PI * 2 / 5); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-0.42, -0.3, -0.5, -0.78, -0.17, -1); ctx.lineTo(0, -0.78); ctx.lineTo(0.17, -1); ctx.bezierCurveTo(0.5, -0.78, 0.42, -0.3, 0, 0); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = soft; ctx.beginPath(); ctx.arc(0, 0, 0.2, 0, 7); ctx.fill();
+    } else if (kind === "clover") {
+      ctx.strokeStyle = main; ctx.lineWidth = 0.14; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(0.1, 0.6, 0.45, 0.98); ctx.stroke();
+      for (i = 0; i < 4; i++) { ctx.save(); ctx.rotate(Math.PI / 4 + i * Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-0.75, -0.4, -0.45, -1.05, 0, -0.74); ctx.bezierCurveTo(0.45, -1.05, 0.75, -0.4, 0, 0); ctx.fill(); ctx.restore(); }
+    } else if (kind === "tulip") {
+      ctx.fillStyle = "#3d8b4f"; ctx.fillRect(-0.06, 0, 0.12, 1);
+      ctx.beginPath(); ctx.moveTo(0, 0.95); ctx.quadraticCurveTo(-0.75, 0.75, -0.7, 0.2); ctx.quadraticCurveTo(-0.15, 0.4, 0, 0.95); ctx.quadraticCurveTo(0.15, 0.4, 0.7, 0.2); ctx.quadraticCurveTo(0.75, 0.75, 0, 0.95); ctx.fill();
+      ctx.fillStyle = main; ctx.beginPath(); ctx.moveTo(-0.55, -0.95); ctx.lineTo(-0.25, -0.6); ctx.lineTo(0, -1); ctx.lineTo(0.25, -0.6); ctx.lineTo(0.55, -0.95); ctx.bezierCurveTo(0.7, 0, 0.35, 0.2, 0, 0.2); ctx.bezierCurveTo(-0.35, 0.2, -0.7, 0, -0.55, -0.95); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function setFont(ctx, size, bold, C) { ctx.font = (bold ? "bold " : "") + size + "px " + C.font; }
+  // 横に入りきらないときは、まず文字を細く(75%まで)、それでも入らなければ小さくする
+  function fit(ctx, text, maxW, size, bold, C) {
+    setFont(ctx, size, bold, C);
+    var w = ctx.measureText(text).width || 1, sx = 1;
+    if (w > maxW) { sx = Math.max(0.75, maxW / w); if (w * sx > maxW) size = size * maxW / (w * sx); }
+    return { size: size, sx: sx };
+  }
+  function put(ctx, text, cx, cy, f, bold, C, k) {
+    ctx.save(); ctx.translate(cx * k, cy * k + f.size * 0.36); ctx.scale(f.sx, 1); setFont(ctx, f.size, bold, C); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(text, 0, 0); ctx.restore();
+  }
+  function drawTag(ctx, p, x, y, k, C) {
+    var w = C.w, h = C.h, m = Math.min(w, h), pad = Math.max(2.5, m * 0.07), base = rgb(p.color), ink = css(inkOf(base)), top = pad, bottom = h - pad, left = pad, right = w - pad;
+    var head = [C.top, p.group].filter(Boolean).join("　"), tall = h > w, flat = w / h >= 2.4, dark = "#1c1c1c";
+    ctx.save(); ctx.beginPath(); ctx.rect(x * k, y * k, w * k, h * k); ctx.clip(); ctx.translate(x * k, y * k);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w * k, h * k);
+    var hh = Math.min(h * (tall ? 0.13 : 0.2), 16), inBand = false;
+    if (C.design === "band" && flat) {
+      // 横長は、左に組・所属、右に名前を大きく
+      hh = head ? w * 0.26 : Math.max(4, w * 0.06); ctx.fillStyle = css(base); ctx.fillRect(0, 0, hh * k, h * k); inBand = true; left = hh + pad * 0.7;
+    } else if (C.design === "band") {
+      hh = Math.min(h * (tall ? 0.17 : 0.25), 22); ctx.fillStyle = css(base); ctx.fillRect(0, 0, w * k, hh * k); inBand = true; top = hh + pad * 0.5;
+    } else if (C.design === "side") {
+      var sw = Math.max(4, w * 0.075); ctx.fillStyle = css(base); ctx.fillRect(0, 0, sw * k, h * k); left = sw + pad * 0.7;
+    } else if (C.design === "frame") {
+      var lw = Math.max(0.9, m * 0.022), ins = 2 + lw / 2; ctx.strokeStyle = css(base); ctx.lineWidth = lw * k; rr(ctx, ins * k, ins * k, (w - 2 * ins) * k, (h - 2 * ins) * k, m * 0.07 * k); ctx.stroke();
+      pad = Math.max(pad, 2 + lw + 1.4); top = left = pad; bottom = h - pad; right = w - pad;
+    } else if (C.design === "dots") {
+      var edge = Math.max(3.4, m * 0.075), st = 3.6; ctx.fillStyle = css(mix(base, 0.72)); ctx.fillRect(0, 0, w * k, h * k); ctx.fillStyle = css(mix(base, 0.12));
+      for (var ry = 0, ri = 0; ry <= h + st; ry += st / 2, ri++) for (var rx = ri % 2 ? st / 2 : 0; rx <= w + st; rx += st) { ctx.beginPath(); ctx.arc(rx * k, ry * k, 0.6 * k, 0, 7); ctx.fill(); }
+      ctx.fillStyle = "#fff"; rr(ctx, edge * k, edge * k, (w - 2 * edge) * k, (h - 2 * edge) * k, m * 0.06 * k); ctx.fill();
+      pad = edge + 1.4; top = left = pad; bottom = h - pad; right = w - pad;
+    }
+    var cx = (left + right) / 2, aw = right - left;
+    // 上の文字(組・所属)
+    if (inBand) {
+      if (head) { ctx.fillStyle = ratio(base, [255, 255, 255]) >= 3.6 ? "#fff" : "#2a2118"; if (flat) put(ctx, head, hh / 2, h / 2, fit(ctx, head, (hh - 3) * k, h * 0.26 * k, true, C), true, C, k); else put(ctx, head, w / 2, hh / 2, fit(ctx, head, (w - 2 * pad) * k, hh * 0.56 * k, true, C), true, C, k); }
+    } else if (head && flat) {
+      var gw = aw * 0.22; ctx.fillStyle = ink; put(ctx, head, left + gw / 2, h / 2, fit(ctx, head, gw * k, h * 0.24 * k, true, C), true, C, k); left += gw + 2; cx = (left + right) / 2; aw = right - left;
+    } else if (head) {
+      ctx.fillStyle = ink; put(ctx, head, cx, top + hh * 0.42, fit(ctx, head, aw * k, hh * 0.68 * k, true, C), true, C, k); top += hh;
+    }
+    // 下の段(左=ロゴ、中=下の文字、右=マーク)
+    var hasMark = C.mark !== "none", fh = Math.max(3.4, Math.min(h * (tall ? 0.09 : 0.14), 12));
+    if (flat && hasMark) { var fm = h * 0.3; mark(ctx, C.mark, (right - fm / 2) * k, h / 2 * k, fm * k, css(base), "#fff"); right -= fm + 1.5; cx = (left + right) / 2; aw = right - left; hasMark = false; }
+    if (C.bottom || hasMark || logo) {
+      var cyb = bottom - fh / 2, sideL = 0, sideR = 0;
+      
+      if (hasMark && C.bottom && aw - sideL - fh * 1.35 - 1.5 < aw * 0.45) hasMark = false; // 幅が狭いときは、下の文字を優先
+      if (hasMark) { var ms = fh * 1.35; mark(ctx, C.mark, (right - ms / 2) * k, (bottom - ms / 2) * k, ms * k, css(base), "#fff"); sideR = ms + 1.5; }
+      if (C.bottom) {
+        var sideMax = Math.max(sideL, sideR), bw = aw - 2 * sideMax, bc = cx;
+        if (bw < aw * 0.5) { bw = aw - sideL - sideR; bc = left + sideL + bw / 2; }
+        ctx.fillStyle = "#4a4a4a"; put(ctx, C.bottom, bc, cyb, fit(ctx, C.bottom, bw * k, fh * 0.66 * k, false, C), false, C, k);
+      }
+      bottom -= hasMark || logo ? fh * 1.35 + 0.5 : fh * 1.1;
+    }
+    var ah = bottom - top;
+    if (p.blank) {
+      ctx.strokeStyle = "#9a9a9a"; ctx.lineWidth = 0.25 * k; ctx.beginPath(); ctx.moveTo((left + aw * 0.04) * k, (bottom - ah * 0.14) * k); ctx.lineTo((right - aw * 0.04) * k, (bottom - ah * 0.14) * k); ctx.stroke();
+      ctx.restore(); return;
+    }
+    var big = p.name, sub = p.kana, under = false;
+    if (C.main === "kana" && p.kana) { big = p.kana; sub = p.name; under = true; }
+    var lines = [big], sp = big.search(/[\s　・]/);
+    if (tall && sp > 0) lines = [big.slice(0, sp), big.slice(sp + 1).trim()].filter(Boolean);
+    var sh = sub ? Math.min(ah * 0.22, 11) : 0, lhh = (ah - sh) / lines.length, want = Math.min(lhh * 0.8, tall ? 60 : 46) * k;
+    var fs = lines.map(function (t) { return fit(ctx, t, aw * k, want, true, C); }), sz = Math.min.apply(null, fs.map(function (f) { return f.size; }));
+    // 名前が小さくなったときは、ふりがなと離れすぎないように詰めて、まん中に置く
+    var step = Math.min(lhh, sz / k * 1.22), tot = step * lines.length + sh, y0 = top + (ah - tot) / 2 + (under ? 0 : sh);
+    ctx.fillStyle = dark;
+    lines.forEach(function (t, i) { put(ctx, t, cx, y0 + step * (i + 0.5), fit(ctx, t, aw * k, sz, true, C), true, C, k); });
+    if (sub) { ctx.fillStyle = "#333"; put(ctx, sub, cx, under ? y0 + step * lines.length + sh * 0.45 : y0 - sh * 0.45, fit(ctx, sub, aw * k, sh * 0.68 * k, false, C), false, C, k); }
+    ctx.restore();
+  }
+  function layout(C) {
+    var G = grid(C.w, C.h), groups = {}, gn = 0, list = C.real.map(function (p) {
+      var col = hexOf(C.color);
+      if (C.byGroup && p.group) { var key = "g:" + p.group; if (!(key in groups)) groups[key] = gn++; col = COLORS[groups[key] % COLORS.length][2]; }
+      return { name: p.name, kana: p.kana, group: p.group, color: col };
+    }), pages = [], sample = false;
+    var blankTag = { blank: true, name: "", kana: "", group: "", color: hexOf(C.color) };
+    if (!list.length && !C.blank) { sample = true; list = [["山田 花子", "やまだ はなこ"], ["佐藤 健", "さとう けん"], ["鈴木 さくら", "すずき さくら"], ["高橋 大輔", "たかはし だいすけ"], ["小林 美咲", "こばやし みさき"], ["中村 翔", "なかむら しょう"]].map(function (n) { return { name: n[0], kana: n[1], group: C.top ? "" : "1年2組", color: hexOf(C.color) }; }); }
+    if (C.blank) while (!list.length || list.length % G.per) list.push(blankTag);
+    for (var i = 0; i < list.length; i += G.per) pages.push(list.slice(i, i + G.per));
+    return { G: G, P: G.P, pages: pages, sample: sample, groups: gn };
+  }
+  function drawPage(ctx, C, L, pi, k) {
+    var G = L.G, P = L.P;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, P[0] * k, P[1] * k);
+    var at = function (j) { return [G.ox + C.dx + (j % G.cols) * C.w, G.oy + C.dy + Math.floor(j / G.cols) * C.h]; };
+    L.pages[pi].forEach(function (p, j) { var q = at(j); drawTag(ctx, p, q[0], q[1], k, C); });
+    if (C.guides) { ctx.strokeStyle = "#b5b5b5"; ctx.lineWidth = 0.2 * k; L.pages[pi].forEach(function (_, j) { var q = at(j); ctx.strokeRect(q[0] * k, q[1] * k, C.w * k, C.h * k); }); }
+    // 無料版のツール名は、名札の外(用紙の余白)にだけ入れる
+    if (CREDIT) { ctx.fillStyle = "#8a8a8a"; ctx.font = (2 * k) + "px " + FONTS.gothic; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText("名札メーカー", (P[0] - G.ox) * k, (G.oy + G.rows * C.h + 1.9) * k); }
+  }
+  function render(C, L, pi, dpi) {
+    var k = dpi / 25.4, c = document.createElement("canvas");
+    c.width = Math.round(L.P[0] * k); c.height = Math.round(L.P[1] * k);
+    var ctx = c.getContext("2d"); if (!ctx) return null;
+    drawPage(ctx, C, L, pi, k);
+    return c;
+  }
+
+  // ===== 画面 =====
+  var pvCanvas = null, oneCanvas = null, lastC = null, lastL = null, CHUNK = 40;
+  function mm(v) { return String(Math.round(v * 10) / 10); }
+  function refresh() {
+    var C = conf(), L = layout(C);
+    lastC = C; lastL = L;
+    var ps = $("inPage"), cur = +ps.value || 0; ps.textContent = "";
+    L.pages.forEach(function (_, i) { var o = document.createElement("option"); o.value = i; o.textContent = (i + 1) + "ページ目"; ps.appendChild(o); });
+    cur = Math.min(cur, L.pages.length - 1); ps.value = cur;
+    $("pageField").classList.toggle("hidden", L.pages.length < 2);
+    var rs = $("inRange"), rcur = +rs.value || 0; rs.textContent = "";
+    for (var r = 0; r < L.pages.length; r += CHUNK) { var ro = document.createElement("option"); ro.value = r; ro.textContent = (r + 1) + "〜" + Math.min(L.pages.length, r + CHUNK) + "ページ目"; rs.appendChild(ro); }
+    rs.value = Math.min(rcur, Math.floor((L.pages.length - 1) / CHUNK) * CHUNK);
+    $("rangeField").classList.toggle("hidden", L.pages.length <= CHUNK);
+    if (!pvCanvas) { pvCanvas = document.createElement("canvas"); pvCanvas.setAttribute("role", "img"); }
+    var k = 1300 / L.P[0], w = Math.round(L.P[0] * k), h = Math.round(L.P[1] * k);
+    if (pvCanvas.width !== w || pvCanvas.height !== h) { pvCanvas.width = w; pvCanvas.height = h; }
+    drawPage(pvCanvas.getContext("2d"), C, L, cur, k);
+    pvCanvas.setAttribute("aria-label", "名札の見本(" + C.label + "、" + (cur + 1) + "ページ目)");
+    var box = $("pv"); if (pvCanvas.parentNode !== box) { box.textContent = ""; box.appendChild(pvCanvas); }
+    if (!oneCanvas) { oneCanvas = document.createElement("canvas"); oneCanvas.setAttribute("role", "img"); oneCanvas.setAttribute("aria-label", "この用紙の1枚目の拡大"); oneCanvas.style.cssText = "width:auto;max-width:100%;max-height:260px"; $("pvOne").appendChild(oneCanvas); }
+    var ok = 700 / Math.max(C.w, C.h); oneCanvas.width = Math.round(C.w * ok); oneCanvas.height = Math.round(C.h * ok);
+    drawTag(oneCanvas.getContext("2d"), L.pages[cur][0], 0, 0, ok, C);
+    var n = C.real.length, land = L.P[0] > L.P[1] ? "A4横" : "A4縦";
+    setSt("sumNote", n ? n + "人・" + C.label + "・用紙" + L.pages.length + "枚(" + land + ")" : C.blank ? "手書き用の名札 " + L.G.per + "枚・用紙1枚(" + land + ")" : "今出ているのは見本の名前です。①に名簿を入れると変わります", false);
+    var warn = C.note.concat(NUMNOTE);
+    if (C.custom && Math.min(C.w, C.h) < 28) warn.push("小さい名札なので、組・下の文字・マークを減らすと、名前とふりがなが読みやすくなります");
+    if (C.long.length) warn.push("40文字を超える所は切っています(" + C.long.slice(0, 3).join("・") + (C.long.length > 3 ? "ほか" : "") + ")");
+    if ($("outSt").classList.contains("err")) setSt("outSt", "");
+    if (C.cut) warn.push(EDITION === "full" ? "300人までです(301人目からは入りません)" : "無料版は20人までです(21人目からは入りません。買い切り版は300人まで)");
+    if (C.skipped) warn.push("名前が空の行が" + C.skipped + "行あり、入れていません");
+    if (C.main === "kana" && n && C.real.some(function (p) { return !p.kana; })) warn.push("ふりがな(2列目)がない人は、名前を大きく出しています");
+    if (C.byGroup && n && !L.groups) warn.push("組・所属(3列目)が入っていないので、色は1色です");
+    if (L.groups > COLORS.length) warn.push("組・所属が" + L.groups + "種類あるので、同じ色を使う組があります(色は12色)");
+    setSt("warnNote", warn.join("。") + (warn.length ? "。" : ""), !!C.cut);
+    $("shapeNote").textContent = "仕上がり " + mm(C.w) + "×" + mm(C.h) + "mm。A4に" + L.G.per + "枚入ります(" + land + ")。";
+    $("orientField").classList.toggle("hidden", C.custom);
+    if ($("customField")) $("customField").classList.toggle("hidden", !C.custom);
+    $("inColor").disabled = C.byGroup && !C.blank && !!L.groups && C.real.every(function (p) { return p.group; });
+    save();
+  }
+  COLORS.forEach(function (c) { var o = document.createElement("option"); o.value = c[0]; o.textContent = c[1]; if (c[0] === "blue") o.selected = true; $("inColor").appendChild(o); });
+  Object.keys(SIZES).forEach(function (key) {
+    var s = SIZES[key], tr = document.createElement("tr");
+    [s[2] + " " + s[0] + "×" + s[1] + "mm", grid(s[0], s[1]).per + "枚", grid(s[1], s[0]).per + "枚", s[3]].forEach(function (t, i) { var c = document.createElement(i ? "td" : "th"); if (!i) c.scope = "row"; c.textContent = t; tr.appendChild(c); });
+    $("sizeRows").appendChild(tr);
+  });
+
+  // ===== 自動保存 =====
+  var FIELDS = ["inNames", "inMain", "inTop", "inBottom", "inSize", "inW", "inH", "inDx", "inDy", "inOrient", "inDesign", "inColor", "inMark", "inFont"], CHECKS = ["inBlank", "inGuides", "inByGroup"];
+  function save() { try { var o = {}; FIELDS.forEach(function (id) { if ($(id)) o[id] = $(id).value; }); CHECKS.forEach(function (id) { if ($(id)) o[id] = $(id).checked; }); localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(STORE) || "null"); if (!o || typeof o !== "object") return;
+      FIELDS.forEach(function (id) { var v = o[id], el = $(id); if (typeof v !== "string" || !el) return; if (el.tagName === "SELECT") { if ([].some.call(el.options, function (op) { return op.value === v; })) el.value = v; } else el.value = v.slice(0, el.tagName === "TEXTAREA" ? 60000 : 40); });
+      CHECKS.forEach(function (id) { if ($(id) && typeof o[id] === "boolean") $(id).checked = o[id]; });
+    } catch (e) {}
+  }
+  $("clearBtn").addEventListener("click", function () {
+    if (!window.confirm("名簿と、上・下の文字を全部消しますか?(このブラウザに自動で保存した内容も消えます)")) return;
+    clearTimeout(timer); timer = null;
+    ["inNames", "inTop", "inBottom"].forEach(function (id) { $(id).value = ""; });
+    
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    refresh(); setSt("outSt", "消しました。");
+  });
+
+  // ===== イベント =====
+  var timer = null;
+  function later() { clearTimeout(timer); timer = setTimeout(function () { timer = null; refresh(); }, 250); }
+  function flush() { if (timer) { clearTimeout(timer); timer = null; refresh(); } }
+  ["inMain", "inSize", "inOrient", "inDesign", "inColor", "inMark", "inFont", "inBlank", "inGuides", "inByGroup", "inPage"].forEach(function (id) { if ($(id)) $(id).addEventListener("change", refresh); });
+  ["inNames", "inTop", "inBottom", "inW", "inH", "inDx", "inDy"].forEach(function (id) { if ($(id)) $(id).addEventListener("input", later); });
+  
+
+  // ===== 印刷・保存 =====
+  function toBlob(c) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); }); }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function rangeOf(L) { var a = +$("inRange").value || 0; return { a: a, b: Math.min(L.pages.length, a + CHUNK) }; }
+  function renderAll(C, L, dpi) {
+    var out = [], p = Promise.resolve(), R = rangeOf(L);
+    L.pages.slice(R.a, R.b).forEach(function (_, j) { var i = R.a + j; p = p.then(function () { if (R.b - R.a > 3) setSt("outSt", "画像を作っています… " + (j + 1) + "/" + (R.b - R.a) + "枚"); var c = render(C, L, i, dpi); if (!c) throw new Error("canvas"); return toBlob(c).then(function (b) { c.width = c.height = 0; if (!b) throw new Error("blob"); out.push(b); }); }); });
+    return p.then(function () { return out; });
+  }
+  var busyFlag = false, printUrls = [];
+  function clearPrint() { printUrls.forEach(function (u) { URL.revokeObjectURL(u); }); printUrls = []; $("printArea").textContent = ""; document.body.classList.remove("printing"); $("pageStyle").textContent = "@page { size: A4 portrait; margin: 0; }"; }
+  function ready() {
+    flush();
+    if (lastL.sample) { setSt("outSt", "①に名前を1人以上入れてください。", true); return false; }
+    return true;
+  }
+  $("printBtn").addEventListener("click", function () {
+    if (busyFlag || !ready()) return;
+    var C = lastC, L = lastL, P = L.P, R = rangeOf(L), dpi = R.b - R.a > 20 ? 200 : 300;
+    busyFlag = true; clearPrint();
+    $("pageStyle").textContent = "@page { size: " + P[0] + "mm " + P[1] + "mm; margin: 0; }";
+    setSt("outSt", "印刷用の画像を作っています…");
+    renderAll(C, L, dpi).then(function (blobs) {
+      return Promise.all(blobs.map(function (b) {
+        return new Promise(function (res, rej) { var u = URL.createObjectURL(b), im = new Image(); printUrls.push(u); im.style.width = (P[0] - 0.3) + "mm"; im.style.height = (P[1] - 0.3) + "mm"; im.onload = res; im.onerror = function () { rej(new Error("img")); }; im.alt = ""; im.src = u; $("printArea").appendChild(im); });
+      })).then(function () { return blobs.length; });
+    }).then(function (cnt) {
+      document.body.classList.add("printing");
+      setSt("outSt", "印刷画面を開きました(" + cnt + "枚)。倍率は「100%」(実際のサイズ)にしてください。");
+      track("nafuda_print", { size: C.size, design: C.design, pages: cnt });
+      setTimeout(function () { window.print(); }, 50);
+    }).catch(function () { clearPrint(); setSt("outSt", "印刷用の画像を作れませんでした。ページを読み込み直して、もう一度お試しください。", true); }).then(function () { busyFlag = false; });
+  });
+  window.addEventListener("afterprint", clearPrint);
+  var saveMany = function (blobs, names) {
+    var p = Promise.resolve();
+    blobs.forEach(function (b, i) { p = p.then(function () { download(b, names[i]); return new Promise(function (r) { setTimeout(r, 700); }); }); });
+    return p;
+  };
+  
+  $("pngBtn").addEventListener("click", function () {
+    if (busyFlag || !ready()) return;
+    var C = lastC, L = lastL;
+    var R = rangeOf(L), names = L.pages.slice(R.a, R.b).map(function (_, j) { return "名札_" + ("00" + (R.a + j + 1)).slice(-3) + ".png"; });
+    busyFlag = true; setSt("outSt", "画像を作っています…");
+    renderAll(C, L, R.b - R.a > 20 ? 200 : 300).then(function (blobs) {
+      var phone = window.matchMedia && matchMedia("(pointer:coarse)").matches, files = null;
+      track("nafuda_save", { size: C.size, design: C.design, pages: blobs.length });
+      try { files = blobs.map(function (b, i) { return new File([b], names[i], { type: "image/png" }); }); } catch (e) {}
+      if (phone && files && navigator.canShare && navigator.canShare({ files: files })) {
+        setSt("outSt", "共有メニューが開きます。iPhoneは「画像を保存」、Androidは「ダウンロード」などを選んでください。");
+        return navigator.share({ files: files }).then(function () { setSt("outSt", "保存しました。"); }, function (err) {
+          if (err && err.name === "AbortError") { setSt("outSt", "共有をやめました。もう一度押すと保存できます。"); return; }
+          return saveMany(blobs, names, "名札.zip").then(function () { setSt("outSt", "保存しました。"); });
+        });
+      }
+      return saveMany(blobs, names, "名札_" + (R.a + 1) + "-" + R.b + "ページ.zip").then(function () { setSt("outSt", (blobs.length > 1 ? blobs.length + "枚の画像を" : "画像を") + "保存しました。" + (blobs.length > 1 && EDITION !== "full" ? "ブラウザが「複数のファイルのダウンロード」を確かめてきたら、許可してください。" : "")); });
+    }).catch(function () { setSt("outSt", "画像を作れませんでした。ページを読み込み直して、もう一度お試しください。", true); }).then(function () { busyFlag = false; });
+  });
+
+  if (EDITION === "full") $("pro-section").classList.add("hidden");
+  if (EDITION !== "full") {
+    $("privacyNote").innerHTML = '入力した内容はどこにも送信されません(すべてこのブラウザの中で処理し、このブラウザにだけ自動で保存します)。このページでは利用状況の把握のためにアクセス解析(Google Analytics)を使っています(入力した内容は含みません)。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用について</a>';
+  }
+  $("namesHint").textContent = (EDITION === "full" ? "300人まで。" : "20人まで(買い切り版は300人まで)。") + "名前だけなら、1行に1人入れます。ふりがな・組も入れるときは「、」で区切るか、Excelの表をそのまま貼り付けます(1行目に「氏名・ふりがな・組」の見出しがあれば、その順に読みます)";
+  load();
+  refresh();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = [], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      var tx = els[i].textContent;
+      // 「保存しました。…ください」のような成功の案内は失敗に数えない(2026-12-02、成功時に案内が出ていなかった。12/17に「開きました」「読み込みました」も成功に、「作れませんでした」を失敗にした)
+      if (/できません|ませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/ました|完了/.test(tx))) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight * 0.8 && r.bottom > 0; // 下に少しかかるだけなら「見えていない」とみなす(2026-12-17)
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥300・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥300・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥300・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥300・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
